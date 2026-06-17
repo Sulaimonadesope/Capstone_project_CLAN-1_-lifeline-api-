@@ -1,10 +1,13 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from .models import User
+from .forms import CustomUserCreationForm
 
 
 @admin.register(User)
 class CustomUserAdmin(UserAdmin):
+    add_form = CustomUserCreationForm
+
     list_display = (
         'username',
         'email',
@@ -24,3 +27,17 @@ class CustomUserAdmin(UserAdmin):
             )
         }),
     )
+
+    add_fieldsets = (
+     (None, {
+        'classes': ('wide',),
+        'fields': (
+            'username',
+            'email',
+            'phone_number',
+            'emergency_contact',
+            'password1',
+            'password2',
+        ),
+    }),
+)
