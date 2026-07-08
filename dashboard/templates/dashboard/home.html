@@ -1,0 +1,96 @@
+{% extends "dashboard/dashboard_base.html" %}
+
+{% block title %}My Home{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="p-5 mb-4 bg-primary text-white rounded">
+
+        <h2>Welcome, {{ user.first_name|default:user.username }} 👋</h2>
+
+        <p>
+            Report emergencies quickly and monitor your alerts.
+        </p>
+
+        <a href="{% url 'dashboard-sos' %}" class="btn btn-danger btn-lg">
+            🚨 SEND SOS
+        </a>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-header">
+
+            My Emergency Alerts
+
+        </div>
+
+        <div class="card-body">
+
+            {% if alerts %}
+
+            <table class="table">
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for alert in alerts %}
+
+                    <tr>
+
+                        <td>#{{ alert.id }}</td>
+
+                        <td>
+
+                            {% if alert.status == "pending" %}
+                                <span class="badge bg-warning">Pending</span>
+
+                            {% elif alert.status == "accepted" %}
+                                <span class="badge bg-primary">Accepted</span>
+
+                            {% else %}
+                                <span class="badge bg-success">Resolved</span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>{{ alert.created_at }}</td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="alert alert-info">
+
+                You haven't sent any emergency alerts yet.
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -13,6 +13,8 @@ class CustomUserAdmin(UserAdmin):
         'email',
         'phone_number',
         'emergency_contact',
+        'role',
+        'organization',
         'is_staff',
     )
 

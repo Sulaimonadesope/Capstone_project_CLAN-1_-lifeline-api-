@@ -32,6 +32,7 @@ urlpatterns = [
     path('api/', include('users.urls')),
     path('api/', include('alert.urls')),
     path('api/', include('facilities.urls')),
+    path('', include('dashboard.urls')),
     path('api/token/', TokenObtainPairView.as_view(),
          name='token_obtain_pair'),
 

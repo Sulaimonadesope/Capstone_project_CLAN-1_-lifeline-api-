@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'users',
     'alert',
     'facilities',
+    'dashboard',
 
 ]
 
@@ -60,7 +61,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'lifeline_project.urls'
+ROOT_URLCONF = 'lifelink_project.urls'
 
 TEMPLATES = [
     {
@@ -77,7 +78,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'lifeline_project.wsgi.application'
+WSGI_APPLICATION = 'lifelink_project.wsgi.application'
 
 
 # Database
@@ -152,3 +153,8 @@ STATIC_URL = 'static/'
 
 
 AUTH_USER_MODEL = 'users.User'
+
+LOGIN_URL = "login"
+
+LOGIN_REDIRECT_URL = "dashboard"
+LOGOUT_REDIRECT_URL = "landing"

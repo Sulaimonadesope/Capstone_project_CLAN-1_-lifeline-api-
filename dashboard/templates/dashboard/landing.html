@@ -1,0 +1,107 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}LifeLink | Emergency Response System{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+
+        <h1 class="display-4 fw-bold text-danger">
+            🚑 LifeLink
+        </h1>
+
+        <p class="lead">
+            Fast emergency response when every second counts.
+        </p>
+
+        <p class="text-muted">
+            Send an SOS request instantly, locate emergency facilities, and receive help quickly.
+        </p>
+
+        <div class="mt-4">
+
+            <a href="{% url 'dashboard-sos' %}" class="btn btn-danger btn-lg me-2">
+                🚨 Send SOS
+            </a>
+
+            {% if not user.is_authenticated %}
+
+            <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg me-2">
+                Login
+            </a>
+
+            <a href="{% url 'signup' %}" class="btn btn-success btn-lg">
+                Register
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <hr class="my-5">
+
+    <div class="row text-center">
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h3>🚨 Emergency Alerts</h3>
+
+                    <p>
+                        Instantly notify emergency responders with a single SOS request.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h3>🏥 Nearby Facilities</h3>
+
+                    <p>
+                        View hospitals and emergency facilities available to assist you.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h3>📱 Progressive Web App</h3>
+
+                    <p>
+                        Install LifeLink on your phone and access emergency services anytime.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
