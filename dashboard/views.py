@@ -10,7 +10,7 @@ from users.forms import CustomUserCreationForm
 from .decorator import responder_required
 
 
-@responder_required
+
 def dashboard(request):
     context = {
         "total_alerts": Alert.objects.count(),
