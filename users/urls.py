@@ -1,7 +1,20 @@
-from rest_framework.routers import DefaultRouter
-from .views import UserViewSet
+# from rest_framework.routers import DefaultRouter
+# from .views import UserViewSet
 
-router = DefaultRouter()
-router.register(r'users', UserViewSet, basename='user')
+# router = DefaultRouter()
+# router.register(r'users', UserViewSet, basename='user')
 
-urlpatterns = router.urls
+# urlpatterns = router.urls
+
+from django.urls import path
+from rest_framework_simplejwt.views import TokenRefreshView
+from .views import RegisterView, LoginView, ProfileView
+
+app_name = 'users'
+
+urlpatterns = [
+    path("register/", RegisterView.as_view(), name="register"),
+    path("login/", LoginView.as_view(), name="login"),
+    path("profile/", ProfileView.as_view(), name="profile"),
+    path("token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
+]

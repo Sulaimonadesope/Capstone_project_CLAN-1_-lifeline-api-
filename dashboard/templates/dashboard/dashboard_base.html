@@ -1,124 +1,168 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}LifeLink{% endblock %}</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'dashboard/css/style.css' %}">
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-</head>
+{% block content %}
 
-<body>
+<div class="dashboard-wrapper">
 
-<nav class="navbar navbar-dark bg-danger shadow-sm">
+    ```
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
 
-    <div class="container-fluid">
-
-        <a class="navbar-brand fw-bold"
-           href="{% if user.role == 'citizen' %}{% url 'home' %}{% else %}{% url 'dashboard' %}{% endif %}">
-
-            🚑 LifeLink Emergency Response
-
-        </a>
-
-        <div>
-
-            <span class="text-white me-3">
-                Welcome, {{ user.first_name|default:user.username }}
-            </span>
-
-            <form method="post"
-                  action="{% url 'logout' %}"
-                  class="d-inline">
-
-                {% csrf_token %}
-
-                <button class="btn btn-outline-light btn-sm">
-                    Logout
-                </button>
-
-            </form>
-
+        <!-- Brand -->
+        <div class="brand">
+            <div class="brand-logo">
+                <i class="fa-solid fa-truck-medical"></i>
+            </div>
+            <div>
+                <h4>LifeLink</h4>
+                <small>Emergency Command Center</small>
+            </div>
         </div>
 
-    </div>
+        <!-- ================= RESPONDER SIDEBAR ================= -->
+        {% if request.path|slice:':11' == '/dashboard/' %}
 
-</nav>
+        <div class="nav-section">
+            <div class="nav-label">Operations</div>
 
-<div class="container-fluid">
+            <a href="#" class="nav-link active" data-partial-url="{% url 'analytics-partial' %}">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard Analytics
+            </a>
 
-    <div class="row">
+            <a href="#" class="nav-link" data-partial-url="{% url 'alerts-partial' %}">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Emergency Alerts
+            </a>
 
-        <div class="col-md-2 bg-dark text-white min-vh-100 p-3">
+            <a href="#" class="nav-link" data-partial-url="{% url 'facilities-partial' %}">
+                <i class="fa-solid fa-hospital"></i>
+                Facilities
+            </a>
 
-            {% if user.role == "citizen" %}
+            <a href="#" class="nav-link" data-partial-url="{% url 'users-partial' %}">
+                <i class="fa-solid fa-users"></i>
+                Users
+            </a>
+        </div>
 
-                <h5>Citizen Portal</h5>
+        <div class="nav-section">
+            <div class="nav-label">Quick Access</div>
 
-                <div class="list-group">
+            <a href="{% url 'home' %}" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                Citizen View
+            </a>
 
-                    <a href="{% url 'home' %}" class="list-group-item list-group-item-action">
-                        🏠 Home
-                    </a>
+            <a href="{% url 'dashboard-sos' %}" class="nav-link">
+                <i class="fa-solid fa-siren-on"></i>
+                Send SOS
+            </a>
+        </div>
 
-                    <a href="{% url 'dashboard-sos' %}" class="list-group-item list-group-item-action">
-                        🚨 Send SOS
-                    </a>
+        <!-- ================= CITIZEN SIDEBAR ================= -->
+        {% else %}
 
-                    <a href="#" class="list-group-item list-group-item-action">
-                        📋 My Alerts
-                    </a>
+        <div class="nav-section">
 
-                    <a href="#" class="list-group-item list-group-item-action">
-                        👤 Profile
-                    </a>
+            <div class="nav-label">
+                Citizen
+            </div>
 
-                </div>
-
-            {% else %}
-
-                <h5>Operations</h5>
-
-                <div class="list-group">
-
-                    <a href="{% url 'dashboard' %}" class="list-group-item list-group-item-action">
-                        🏠 Dashboard
-                    </a>
-
-                    <a href="{% url 'dashboard-alerts' %}" class="list-group-item list-group-item-action">
-                        🚨 Alerts
-                    </a>
-
-                    <a href="{% url 'dashboard-facilities' %}" class="list-group-item list-group-item-action">
-                        🏥 Facilities
-                    </a>
-
-                    <a href="{% url 'dashboard-users' %}" class="list-group-item list-group-item-action">
-                        👥 Users
-                    </a>
-
-                </div>
-
+            {% if request.user.role == "responder" %}
+            <a href="{% url 'dashboard' %}" class="nav-link">
+                <i class="fa-solid fa-shield-halved"></i>
+                Return to Command Center
+            </a>
             {% endif %}
 
+            <a href="#" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+                data-partial-url="{% url 'home-partial' %}">
+                <i class="fa-solid fa-house"></i>
+                My Dashboard
+            </a>
+
+            <a href="#" class="nav-link" data-partial-url="{% url 'my-alerts-partial' %}">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                My Alerts
+            </a>
+
+            <a href="#" class="nav-link" data-partial-url="{% url 'nearby-facilities-partial' %}">
+                <i class="fa-solid fa-hospital"></i>
+                Nearby Facilities
+            </a>
+
+            <a href="{% url 'dashboard-sos' %}" class="nav-link">
+                <i class="fa-solid fa-siren-on"></i>
+                Send SOS
+            </a>
+
+            <a href="#" class="nav-link" data-partial-url="{% url 'citizen-profile-partial' %}">>
+                <i class="fa-solid fa-user"></i>
+                My Profile
+            </a>
+
         </div>
 
-        <div class="col-md-10 p-4">
+        {% endif %}
 
-            {% block content %}
+        <!-- ================= COMMON / LOGOUT ================= -->
+        <div class="nav-section mt-auto">
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="nav-link text-danger border-0 bg-transparent w-100 text-start">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <div class="topbar-title">
+                <h2>{% block dashboard_title %}Good Morning,{{ request.user.first_name }} 👋{% endblock %}</h2>
+                <p>Ready to save lives today.</p>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <div class="text-end">
+                    <div class="fw-semibold text-white">
+                        {{ request.user.get_full_name|default:request.user.username }}
+                    </div>
+                    <small class="text-muted">{{ request.user.role|title }}</small>
+                </div>
+
+                <a href="#" data-partial-url="{% url 'citizen-profile-partial' %}"
+                    class="rounded-circle bg-danger d-flex align-items-center justify-content-center text-decoration-none"
+                    style="width:44px;height:44px;" title="My Profile">
+
+                    <span class="fw-bold text-white">
+                        {{ request.user.username|slice:":2"|upper }}
+                    </span>
+
+                </a>
+            </div>
+        </div>
+
+        <!-- Dynamic Page Content -->
+        <div id="dashboard-content">
+
+            {% block dashboard_content %}
             {% endblock %}
-
         </div>
 
-    </div>
+        {% include "components/footer.html" %}
+
+    </main>
+
+    ```
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
+{% endblock %}

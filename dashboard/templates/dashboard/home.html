@@ -1,95 +1,164 @@
 {% extends "dashboard/dashboard_base.html" %}
 
-{% block title %}My Home{% endblock %}
+{% block title %}Citizen Dashboard | LifeLink{% endblock %}
 
-{% block content %}
+{% block dashboard_title %}Citizen Dashboard{% endblock %}
 
-<div class="container">
+{% block dashboard_content %}
 
-    <div class="p-5 mb-4 bg-primary text-white rounded">
+<div class="container-fluid">
 
-        <h2>Welcome, {{ user.first_name|default:user.username }} 👋</h2>
+    ```
+    <div class="sos-hero mb-4">
 
-        <p>
-            Report emergencies quickly and monitor your alerts.
-        </p>
+        <div class="row align-items-center">
 
-        <a href="{% url 'dashboard-sos' %}" class="btn btn-danger btn-lg">
-            🚨 SEND SOS
-        </a>
+            <div class="col-lg-7">
 
-    </div>
+                <span class="badge bg-danger mb-3">ACTIVE MONITORING</span>
 
-    <div class="card">
+                <h1 class="display-5 fw-bold text-white mb-3">
+                    Welcome, {{ user.first_name|default:user.username }} 👋
+                </h1>
 
-        <div class="card-header">
+                <p class="lead text-light mb-4">
+                    Report emergencies instantly and track responder activity in real time.
+                </p>
 
-            My Emergency Alerts
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'dashboard-sos' %}" class="btn btn-danger btn-lg">
+                        <i class="fa-solid fa-siren-on me-2"></i>
+                        SEND SOS
+                    </a>
+
+                    <a href="{% url 'my-alerts' %}" class="btn btn-outline-light btn-lg">
+                        <i class="fa-solid fa-clock-rotate-left me-2"></i>
+                        View My Alerts
+                    </a>
+                </div>
+            </div>
+           
+
+            <div class="col-lg-5 text-center">
+                <a href="{% url 'dashboard-sos' %}" class="sos-button text-decoration-none"
+                    onclick="return confirm('Proceed to the emergency SOS page?');">
+
+                    SOS
+                </a>
+
+                <small class="text-muted d-block mt-2">
+                    One-tap emergency dispatch
+                </small>
+            </div>
 
         </div>
+    </div>
 
+
+
+    <div class="card">
         <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
 
-            {% if alerts %}
+                <h5 class="text-white mb-0">Recent Emergency Alerts</h5>
 
-            <table class="table">
+                <a href="{% url 'my-alerts' %}" class="btn btn-sm btn-outline-light">
+                    View All
+                </a>
+            </div>
+        </div>
 
+        {% if alerts %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
                 <thead>
-
                     <tr>
                         <th>ID</th>
+                        <th>Type</th>
+                        <th>Severity</th>
                         <th>Status</th>
                         <th>Date</th>
                     </tr>
-
                 </thead>
 
                 <tbody>
-
-                {% for alert in alerts %}
-
+                    {% for alert in alerts %}
                     <tr>
-
                         <td>#{{ alert.id }}</td>
-
+                        <td>{{ alert.get_emergency_type_display }}</td>
                         <td>
+                            <span class="badge bg-danger">
+                                {{ alert.get_severity_display }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if alert.status == 'pending' %}
 
-                            {% if alert.status == "pending" %}
-                                <span class="badge bg-warning">Pending</span>
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
 
-                            {% elif alert.status == "accepted" %}
-                                <span class="badge bg-primary">Accepted</span>
+                            {% elif alert.status == 'accepted' %}
 
-                            {% else %}
-                                <span class="badge bg-success">Resolved</span>
+                            <span class="badge bg-primary">
+                                Accepted
+                            </span>
+
+                            {% elif alert.status == 'assigned' %}
+
+                            <span class="badge bg-info">
+                                Assigned
+                            </span>
+
+                            {% elif alert.status == 'en_route' %}
+
+                            <span class="badge bg-secondary">
+                                En Route
+                            </span>
+
+                            {% elif alert.status == 'resolved' %}
+
+                            <span class="badge bg-success">
+                                Resolved
+                            </span>
+
+                            {% elif alert.status == 'cancelled' %}
+
+                            <span class="badge bg-danger">
+                                Cancelled
+                            </span>
 
                             {% endif %}
-
                         </td>
-
-                        <td>{{ alert.created_at }}</td>
-
+                        <td>{{ alert.created_at|date:'d M Y H:i' }}</td>
                     </tr>
-
-                {% endfor %}
-
+                    {% endfor %}
                 </tbody>
-
             </table>
-
-            {% else %}
-
-            <div class="alert alert-info">
-
-                You haven't sent any emergency alerts yet.
-
-            </div>
-
-            {% endif %}
-
         </div>
 
+        {% else %}
+
+        <div class="text-center py-5">
+            <i class="fa-solid fa-circle-info fa-3x text-secondary mb-3"></i>
+            <h5 class="text-white">No alerts yet</h5>
+            <p class="text-muted">
+                You haven't submitted any emergency request.
+            </p>
+
+            <a href="{% url 'dashboard-sos' %}" class="btn btn-danger">
+                Send First SOS
+            </a>
+        </div>
+
+        {% endif %}
+
     </div>
+</div>
+</div>
+</div>
+</div>
+```
 
 </div>
 

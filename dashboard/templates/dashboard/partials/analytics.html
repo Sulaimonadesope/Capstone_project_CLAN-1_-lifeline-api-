@@ -1,0 +1,89 @@
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="card stat-card stat-danger h-100">
+            <div class="card-body">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div class="stat-label">Total Alerts</div>
+                <h2 class="stat-value">{{ total_alerts }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card stat-card stat-warning h-100">
+            <div class="card-body">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                </div>
+                <div class="stat-label">Pending Alerts</div>
+                <h2 class="stat-value">{{ pending_alerts }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card stat-card stat-info h-100">
+            <div class="card-body">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+                <div class="stat-label">Accepted Alerts</div>
+                <h2 class="stat-value">{{ accepted_alerts }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card stat-card stat-success h-100">
+            <div class="card-body">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div class="stat-label">Resolved Alerts</div>
+                <h2 class="stat-value">{{ resolved_alerts }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-4 mt-2">
+
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="text-white mb-3">System Overview</h5>
+
+                <div class="d-flex justify-content-between py-2 border-bottom border-secondary">
+                    <span class="text-muted">Registered Facilities</span>
+                    <strong class="text-white">{{ total_facilities }}</strong>
+                </div>
+
+                <div class="d-flex justify-content-between py-2">
+                    <span class="text-muted">Registered Users</span>
+                    <strong class="text-white">{{ total_users }}</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="text-white mb-3">Response Status</h5>
+
+                <div class="progress mb-3" style="height: 10px;">
+                    <div class="progress-bar bg-success" style="width: 78%"></div>
+                </div>
+
+                <p class="text-muted mb-0">
+                    78% of alerts have been successfully resolved.
+                </p>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,8 +1,11 @@
-{% extends "dashboard/base.html" %}
+{% extends "base.html" %}
 
 {% block title %}Emergency SOS{% endblock %}
 
 {% block content %}
+
+
+{% include 'components/back_button.html' %}
 
 <div class="row justify-content-center">
 
@@ -28,61 +31,127 @@
 
                     {% if not user.is_authenticated %}
 
-                    <div class="mb-3">
-                        <label class="form-label">Full Name</label>
 
-                        <input
-                            type="text"
+                    <div class="row g-3 mb-3">
+
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">Full Name</label>
+
+                            <input type="text"
+
                             class="form-control"
+
                             name="full_name"
+
                             required>
-                    </div>
 
-                    <div class="mb-3">
-                        <label class="form-label">Phone Number</label>
+                        </div>
 
-                        <input
-                            type="text"
+
+    
+                        <div class="col-md-6">
+    
+                            <label class="form-label">Phone Number</label>
+    
+                            <input type="text"
+    
                             class="form-control"
+    
                             name="phone"
+    
                             required>
+    
+                        </div>
+
+
                     </div>
+
 
                     {% else %}
+
 
                     <div class="alert alert-success">
 
                         Sending alert as
 
-                        <strong>{{ user.username }}</strong>
+                        <strong>{{ user.get_full_name|default:user.username }}</strong>
 
                     </div>
+
 
                     {% endif %}
 
-                    <div class="mb-3">
+<!-- Emergency Type -->
+ <div class="mb-3">
+    <label class="form-label">Emergency Type</label>
 
-                        <label class="form-label">
+    <select class="form-select"
+            name="emergency_type"
+            required>
 
-                            Describe the emergency
+        <option value="">Select emergency type</option>
+        <option value="medical">Medical Emergency</option>
+        <option value="fire">Fire Outbreak</option>
+        <option value="crime">Crime / Robbery</option>
+        <option value="accident">Road Accident</option>
+        <option value="flood">Flood</option>
+        <option value="building">Building Collapse</option>
+        <option value="other">Other</option>
 
-                        </label>
+    </select>
+</div>
 
-                        <textarea
-                            class="form-control"
-                            rows="5"
-                            name="message"
-                            placeholder="Example: Road accident near Ikeja Under Bridge..."
-                            required></textarea>
+<!-- Severity -->
+<div class="mb-3">
+    <label class="form-label">Severity Level</label>
 
-                    </div>
+    <select class="form-select"
+            name="severity"
+            required>
 
-                    <button
-                        class="btn btn-danger btn-lg w-100">
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+        <option value="high">High</option>
+        <option value="critical">Critical</option>
 
-                        🚨 SEND EMERGENCY ALERT
+    </select>
+</div>
 
-                    </button>
+<!-- Location -->
+ <div class="mb-3">
+    <label class="form-label">Location</label>
+
+    <input type="text"
+           class="form-control"
+           name="location"
+           placeholder="Street, area, or landmark"
+           required>
+</div>
+
+<!-- Hidden GPS coordinates -->
+<input type="hidden" name="latitude" id="latitude">
+<input type="hidden" name="longitude" id="longitude">
+
+<!-- Description -->
+<div class="mb-4">
+
+    <label class="form-label">Describe the Emergency</label>
+
+    <textarea class="form-control"
+              rows="5"
+              name="description"
+              placeholder="Describe what is happening, injuries, fire, robbery, accident, etc."
+              required></textarea>
+
+</div>
+
+<button class="btn btn-danger btn-lg w-100">
+
+    🚨 SEND EMERGENCY ALERT
+
+</button>
 
                 </form>
 
@@ -93,5 +162,24 @@
     </div>
 
 </div>
+
+<script>
+if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+        function(position) {
+            document.getElementById('latitude').value =
+                position.coords.latitude;
+
+            document.getElementById('longitude').value =
+                position.coords.longitude;
+        },
+        function(error) {
+            console.log('Location access denied');
+        }
+    );
+}
+</script>
+
+{% include 'components/footer.html' %}
 
 {% endblock %}

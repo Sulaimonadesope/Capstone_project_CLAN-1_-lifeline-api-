@@ -1,0 +1,145 @@
+
+{% block title %}Nearby Facilities | LifeLink{% endblock %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold text-white">
+                <i class="fa-solid fa-hospital me-2 text-danger"></i>
+                Nearby Emergency Facilities
+            </h2>
+
+            <p class="text-muted mb-0">
+                Locate nearby emergency agencies and healthcare providers.
+            </p>
+        </div>
+
+    </div>
+
+    {% if facilities %}
+
+    <div class="row g-4">
+
+        {% for facility in facilities %}
+
+        <div class="col-lg-6">
+
+            <div class="card h-100 shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-start">
+
+                        <div>
+
+                            <h4 class="fw-bold text-white">
+
+                                {% if facility.facility_type == "hospital" %}
+                                    <i class="fa-solid fa-hospital text-danger me-2"></i>
+
+                                {% elif facility.facility_type == "police" %}
+                                    <i class="fa-solid fa-shield-halved text-primary me-2"></i>
+
+                                {% elif facility.facility_type == "fire" %}
+                                    <i class="fa-solid fa-fire-extinguisher text-warning me-2"></i>
+
+                                {% elif facility.facility_type == "ambulance" %}
+                                    <i class="fa-solid fa-truck-medical text-success me-2"></i>
+
+                                {% else %}
+                                    <i class="fa-solid fa-building text-info me-2"></i>
+                                {% endif %}
+
+                                {{ facility.name }}
+
+                            </h4>
+
+                            <span class="badge bg-danger mt-2">
+                                {{ facility.get_facility_type_display }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <p class="mb-2">
+
+                        <i class="fa-solid fa-location-dot text-danger me-2"></i>
+
+                        {{ facility.address }}
+
+                    </p>
+
+                    <p class="mb-3">
+
+                        <i class="fa-solid fa-phone text-success me-2"></i>
+
+                        {{ facility.phone }}
+
+                    </p>
+
+                    <div class="d-flex gap-2 flex-wrap">
+
+                        {% if facility.latitude and facility.longitude %}
+
+                        <a href="https://www.google.com/maps?q={{ facility.latitude }},{{ facility.longitude }}"
+                           target="_blank"
+                           class="btn btn-outline-light">
+
+                            <i class="fa-solid fa-map-location-dot me-2"></i>
+
+                            View on Map
+
+                        </a>
+
+                        {% endif %}
+
+                        <a href="tel:{{ facility.phone }}"
+                           class="btn btn-danger">
+
+                            <i class="fa-solid fa-phone-volume me-2"></i>
+
+                            Call
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="card text-center p-5">
+
+        <i class="fa-solid fa-hospital fa-4x text-secondary mb-3"></i>
+
+        <h4 class="text-white">
+
+            No Facilities Available
+
+        </h4>
+
+        <p class="text-muted">
+
+            Emergency facilities have not been added yet.
+
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+

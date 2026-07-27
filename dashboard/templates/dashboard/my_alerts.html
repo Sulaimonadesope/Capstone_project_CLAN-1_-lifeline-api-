@@ -1,0 +1,247 @@
+{% extends "dashboard/dashboard_base.html" %}
+
+{% block title %}My Alerts | LifeLink{% endblock %}
+
+{% block content %}
+
+{% include 'components/back_button.html' %}
+
+<div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+                My Emergency Alerts
+            </h2>
+
+            <p class="text-muted">
+                Track all emergency requests you've submitted.
+            </p>
+
+        </div>
+
+        <a href="{% url 'dashboard-sos' %}" class="btn btn-danger">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Send SOS
+        </a>
+
+    </div>
+
+    {% if page_obj %}
+    {% for alert in page_obj %}
+
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-start">
+
+                <div>
+
+                    <h5 class="fw-bold mb-1">
+                        🚨 {{ alert.get_emergency_type_display }}
+                    </h5>
+
+                    <p class="text-muted mb-2">
+                        <i class="fa-solid fa-location-dot"></i>
+                        {{ alert.location|default:"Location unavailable" }}
+                    </p>
+
+                </div>
+
+                <span class="badge
+                {% if alert.status == 'pending' %}
+                    bg-warning text-dark
+                {% elif alert.status == 'accepted' %}
+                    bg-primary
+                {% elif alert.status == 'assigned' %}
+                    bg-info
+                {% elif alert.status == 'en_route' %}
+                    bg-secondary
+                {% elif alert.status == 'resolved' %}
+                    bg-success
+                {% else %}
+                    bg-danger
+                {% endif %}">
+                    {{ alert.get_status_display }}
+                </span>
+
+            </div>
+
+            <hr>
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <p class="mb-2">
+
+                        <strong>Severity:</strong>
+
+                        <span class="badge bg-danger">
+                            {{ alert.get_severity_display }}
+                        </span>
+
+                    </p>
+
+                    <p class="mb-0">
+
+                        <strong>Reported:</strong>
+
+                        {{ alert.created_at|date:"d M Y • H:i" }}
+
+                    </p>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <p class="mb-2">
+
+                        <strong>Responder:</strong>
+
+                        {% if alert.accepted_by %}
+                        {{ alert.accepted_by.get_full_name|default:alert.accepted_by.username }}
+                        {% else %}
+                        Waiting...
+                        {% endif %}
+
+                    </p>
+
+                    <p class="mb-0">
+
+                        <strong>Agency:</strong>
+
+                        {% if alert.assigned_agency %}
+                        {{ alert.assigned_agency.name }}
+                        {% else %}
+                        Not Assigned
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <p class="mb-3">
+
+                {{ alert.description }}
+
+            </p>
+
+            <a href="{% url 'dashboard-alert-detail' alert.id %}" 
+               class="btn btn-outline-light btn-sm">
+
+                <i class="fa-solid fa-eye"></i>
+
+                View Details
+
+            </a>
+
+        </div>
+
+    </div>
+    {% endfor %}
+
+    <nav class="mt-4">
+
+    <ul class="pagination justify-content-center">
+
+        {% if page_obj.has_previous %}
+
+        <li class="page-item">
+
+            <a class="page-link"
+               href="?page={{ page_obj.previous_page_number }}">
+
+                Previous
+
+            </a>
+
+        </li>
+
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+
+            {% if page_obj.number == num %}
+
+                <li class="page-item active">
+
+                    <span class="page-link">
+
+                        {{ num }}
+
+                    </span>
+
+                </li>
+
+            {% else %}
+
+                <li class="page-item">
+
+                    <a class="page-link"
+                       href="?page={{ num }}">
+
+                        {{ num }}
+
+                    </a>
+
+                </li>
+
+            {% endif %}
+
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+
+        <li class="page-item">
+
+            <a class="page-link"
+               href="?page={{ page_obj.next_page_number }}">
+
+                Next
+
+            </a>
+
+        </li>
+
+        {% endif %}
+
+    </ul>
+
+</nav>
+
+
+    {% else %}
+
+    <div class="card border-0 shadow-sm text-center p-5">
+
+        <i class="fa-solid fa-circle-info fa-3x text-secondary mb-3"></i>
+
+        <h4>No alerts yet</h4>
+
+        <p class="text-muted">
+
+            You haven't submitted any emergency request.
+
+        </p>
+
+        <a href="{% url 'dashboard-sos' %}" class="btn btn-danger">
+
+            Send your first SOS
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
