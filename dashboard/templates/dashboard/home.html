@@ -7,8 +7,6 @@
 {% block dashboard_content %}
 
 <div class="container-fluid">
-
-    ```
     <div class="sos-hero mb-4">
 
         <div class="row align-items-center">
@@ -31,13 +29,15 @@
                         SEND SOS
                     </a>
 
-                    <a href="{% url 'my-alerts' %}" class="btn btn-outline-light btn-lg">
+                    <a href="#" data-partial-url="{% url 'my-alerts-partial' %}" class="btn btn-outline-light btn-lg">
+
                         <i class="fa-solid fa-clock-rotate-left me-2"></i>
                         View My Alerts
+
                     </a>
                 </div>
             </div>
-           
+
 
             <div class="col-lg-5 text-center">
                 <a href="{% url 'dashboard-sos' %}" class="sos-button text-decoration-none"
@@ -62,8 +62,10 @@
 
                 <h5 class="text-white mb-0">Recent Emergency Alerts</h5>
 
-                <a href="{% url 'my-alerts' %}" class="btn btn-sm btn-outline-light">
+                <a href="#" data-partial-url="{% url 'my-alerts-partial' %}" class="btn btn-sm btn-outline-light">
+
                     View All
+
                 </a>
             </div>
         </div>
@@ -155,11 +157,4 @@
 
     </div>
 </div>
-</div>
-</div>
-</div>
-```
-
-</div>
-
 {% endblock %}

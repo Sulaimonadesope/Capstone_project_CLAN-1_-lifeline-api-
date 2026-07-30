@@ -1,0 +1,9 @@
+.alerts-header{
+    background:#1e293b;
+}
+
+.alerts-header th{
+    color:#fcfcfd;
+    border:none;
+    padding:18px;
+}

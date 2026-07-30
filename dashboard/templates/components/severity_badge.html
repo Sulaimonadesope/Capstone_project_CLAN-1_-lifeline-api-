@@ -1,0 +1,11 @@
+<div class="mt-1">
+{% if alert.severity == 'critical' %}
+<span class="badge severity-critical">Critical</span>
+{% elif alert.severity == 'high' %}
+<span class="badge severity-high">High</span>
+{% elif alert.severity == 'medium' %}
+<span class="badge severity-medium">Medium</span>
+{% else %}
+<span class="badge severity-low">Low</span>
+{% endif %}
+ </div>

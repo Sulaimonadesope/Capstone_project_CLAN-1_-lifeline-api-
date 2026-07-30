@@ -1,16 +1,18 @@
 <tr id="alert-row-{{ alert.id }}">
 
     <!-- ID -->
-    <td><strong>#{{ alert.id }}</strong></td>
+    <td><strong>{{ alert.id }}</strong></td>
 
     <!-- Reporter -->
     <td>
         {% if alert.user %}
-        <strong>{{ alert.user.username }}</strong><br>
-        <small class="text-muted">{{ alert.user.email }}</small>
+        <div class="reporter-name">
+            {{ alert.user.username }}
+        </div> 
+        <small class="reporter-email">{{ alert.user.email }}</small>
         {% else %}
         <strong>{{ alert.full_name|default:"Anonymous User" }}</strong><br>
-        <small class="text-muted">{{ alert.phone }}</small>
+        <div class="reporter-contact">{{ alert.phone }}</div>
         {% endif %}
     </td>
 
@@ -21,20 +23,12 @@
             {{ alert.get_emergency_type_display }}
         </div>
 
-        <small class="text-muted">
+        <small class="alert-descirption">
             {{ alert.description|truncatechars:50 }}
         </small>
 
         <div class="mt-1">
-            {% if alert.severity == 'critical' %}
-            <span class="badge bg-danger">Critical</span>
-            {% elif alert.severity == 'high' %}
-            <span class="badge bg-warning text-dark">High</span>
-            {% elif alert.severity == 'medium' %}
-            <span class="badge bg-info">Medium</span>
-            {% else %}
-            <span class="badge bg-secondary">Low</span>
-            {% endif %}
+           {% include "components/severity_badge.html" %}
         </div>
     </td>
 
@@ -44,7 +38,7 @@
 
         {% if alert.latitude and alert.longitude %}
         <a href="https://www.google.com/maps?q={{ alert.latitude }},{{ alert.longitude }}" target="_blank"
-            class="small text-info">
+            class="small open-map">
             <i class="fa-solid fa-location-dot"></i>
             Open Map
         </a>
@@ -54,49 +48,14 @@
     <!-- Status -->
     <td id="status-{{ alert.id }}">
 
-        {% if alert.status == "pending" %}
+       {% include "components/status_badge.html" %}
 
-        <span class="badge bg-warning text-dark">
-            Pending
-        </span>
-
-        {% elif alert.status == "accepted" %}
-
-        <span class="badge bg-primary">
-            Accepted
-        </span>
-
-        {% elif alert.status == "assigned" %}
-
-        <span class="badge bg-info">
-            Assigned
-        </span>
-
-        {% elif alert.status == "en_route" %}
-
-        <span class="badge bg-secondary">
-            En Route
-        </span>
-
-        {% elif alert.status == "resolved" %}
-
-        <span class="badge bg-success">
-            Resolved
-        </span>
-
-        {% else %}
-
-        <span class="badge bg-dark">
-            {{ alert.status }}
-        </span>
-
-        {% endif %}\
     </td>
 
     <!-- Responder -->
     <td id="responder-{{ alert.id }}">
         {% if alert.accepted_by %}
-        <div class="fw-semibold">
+        <div class="">
             {{ alert.accepted_by.get_full_name|default:alert.accepted_by.username }}
         </div>
         {% else %}
@@ -117,7 +76,7 @@
     <!-- Agency -->
     <td>
         {% if alert.assigned_agency %}
-        <span class="badge bg-info">
+        <span class="badge agency-badge">
             {{ alert.assigned_agency.name }}
         </span>
         {% else %}
@@ -133,40 +92,7 @@
     <td>
         <div class="d-flex flex-column gap-2">
 
-            {% if alert.status == 'pending' %}
-
-            <button class="btn btn-primary btn-sm accept-btn" data-alert-id="{{ alert.id }}"
-                data-url="{% url 'accept-alert' alert.id %}">
-                Accept
-            </button>
-
-            {% elif alert.status == 'accepted' %}
-
-            <button class="btn btn-warning btn-sm assign-btn" data-alert-id="{{ alert.id }}" data-bs-toggle="modal"
-                data-bs-target="#assignModal{{ alert.id }}">
-                Assign
-            </button>
-
-            {% elif alert.status == 'assigned' %}
-
-            <button class="btn btn-info btn-sm enroute-btn" data-alert-id="{{ alert.id }}">
-                En Route
-            </button>
-
-            {% elif alert.status == 'en_route' %}
-
-            <button class="btn btn-success btn-sm resolve-btn" data-alert-id="{{ alert.id }}"
-                data-url="{% url 'resolve-alert' alert.id %}">
-                Resolve
-            </button>
-
-            {% else %}
-
-            <span class="badge bg-success">
-                Completed
-            </span>
-
-            {% endif %}
+            {% include "components/action_buttons.html" %}
     </td>
 </tr>
 </div>

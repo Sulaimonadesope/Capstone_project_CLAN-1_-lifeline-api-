@@ -1,0 +1,93 @@
+/* Responsive */
+
+/* Tablets */
+
+@media (max-width: 991px) {
+    .dashboard-wrapper {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+}
+
+/* Phones */
+@media (max-width:991px){
+
+    .sidebar{
+
+        position:fixed;
+        top:0;
+        left:-280px;
+
+        width:270px;
+        height:100vh;
+
+        z-index:1050;
+
+        transition:left .3s ease;
+
+    }
+
+    .sidebar.show{
+
+        left:0;
+
+    }
+
+    .main-content{
+
+        width:100%;
+        margin-left:0;
+
+    }
+
+    #sidebarOverlay{
+
+        position:fixed;
+        inset:0;
+
+        background:rgba(0,0,0,.45);
+
+        display:none;
+
+        z-index:1049;
+
+    }
+
+    #sidebarOverlay.show{
+
+        display:block;
+
+    }
+
+    .topbar{
+
+        flex-wrap:wrap;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .card-body{
+
+        padding:1rem;
+
+    }
+
+}

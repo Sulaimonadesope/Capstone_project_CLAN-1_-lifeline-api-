@@ -1,0 +1,190 @@
+.form-control::placeholder,
+.form-select::placeholder,
+textarea::placeholder,
+input::placeholder {
+    color: #fcfcfd !important;
+    opacity: 1 !important;
+}
+
+
+.ll-input,
+.auth-card input,
+.auth-card select,
+.auth-card textarea {
+    background: rgba(255,255,255,0.08) !important;
+    border: 1px solid rgba(255,255,255,0.12) !important;
+    color: white !important;
+    border-radius: 14px !important;
+    padding: .85rem 1rem !important;
+}
+
+.ll-input::placeholder {
+    color: #f8f9fa;
+}
+
+.ll-input:focus,
+.auth-card input:focus,
+.auth-card select:focus,
+.auth-card textarea:focus {
+    background: rgba(255,255,255,0.10) !important;
+    border-color: rgba(220,38,38,.45) !important;
+    box-shadow: 0 0 0 .2rem rgba(220,38,38,.15) !important;
+    color: white !important;
+}
+
+.ll-btn-primary {
+    background: linear-gradient(135deg, #DC2626, #EF4444);
+    border: none;
+    color: white;
+    font-weight: 700;
+    border-radius: 14px;
+    padding: .85rem 1.25rem;
+    transition: all .2s ease;
+}
+
+.ll-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(220,38,38,.35);
+    color: white;
+}
+
+.ll-text-primary {
+    color: #F87171 !important;
+}
+
+.auth-image {
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,.35));
+}
+
+
+.form-check-label {
+    color: #D1D5DB;
+}
+
+
+
+
+/* Make auth pages use full screen */
+.container-fluid {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Landing page text utilities */
+.ll-heading {
+    color: #FFFFFF !important;
+    font-weight: 700;
+}
+
+.ll-text-muted {
+    color: #CBD5E1 !important;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+/* ==========================================================
+   TEXT UTILITIES
+========================================================== */
+
+.ll-text {
+    color: #E5E7EB !important;
+}
+
+/* Navbar readability */
+.navbar .nav-link {
+    transition: color .2s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #FFFFFF !important;
+}
+
+.navbar .btn-outline-light {
+    border-color: rgba(255,255,255,0.35);
+    color: #FFFFFF;
+}
+
+.navbar .btn-outline-light:hover {
+    background: #FFFFFF;
+    color: #0B1220;
+}
+
+/* =========================================
+   FORM PLACEHOLDER VISIBILITY FIX
+   ========================================= */
+
+/* All form placeholders */
+
+/* Django generated form fields */
+.auth-card input::placeholder,
+.auth-card textarea::placeholder,
+.ll-input::placeholder {
+    color: #f8f9f9 !important;
+    opacity: 1 !important;
+}
+
+/* Ensure typed text is white */
+.auth-card input,
+.auth-card textarea,
+
+.auth-card select,
+
+/* Autofill fix for Chrome */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #0b0000 !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+
+.form-control:focus{
+    background: rgba(255,255,255,.08);
+    color:#fff;
+    border-color:#dc2626;
+    box-shadow:0 0 0 .2rem rgba(220,38,38,.25);
+}
+
+
+.form-control::placeholder{
+    color:#94a3b8;
+}
+
+/* ============================
+   GLOBAL SELECT
+============================ */
+
+select,
+.form-select{
+    background:#1E293B !important;
+    color:#FFFFFF !important;
+    border:1px solid #475569 !important;
+}
+
+select:focus,
+.form-select:focus{
+    background:#1E293B !important;
+    color:#FFFFFF !important;
+    border-color:#3B82F6 !important;
+    box-shadow:0 0 0 .2rem rgba(59,130,246,.25);
+}
+
+select option{
+    background:#FFFFFF;
+    color:#000000;
+}
+
+
+
+.profile-box{
+    background: rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;
+    padding:12px 16px;
+    color:#f8fafc;
+    font-weight:500;
+}
+
+.profile-box:hover{
+    border-color:#dc2626;
+    transition:.3s;
+}

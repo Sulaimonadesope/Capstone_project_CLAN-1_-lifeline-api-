@@ -1,3 +1,4 @@
+{% load static %}
 <footer class="ll-footer mt-5">
 
     <div class="container-fluid">
@@ -7,14 +8,21 @@
             <!-- Brand -->
             <div class="col-lg-4">
 
-                <h5 class="mb-1">
-                    <i class="fa-solid fa-truck-medical text-danger"></i>
-                    LifeLink
-                </h5>
+                <div class="footer-brand">
 
-                <small>
-                    Smart Emergency Response & Rescue Platform
-                </small>
+                    {% include "components/logo.html" %}
+
+                </div>
+
+
+
+                    <h5 class="mb-1">
+                        LifeLink
+                    </h5>
+
+                    <small>
+                        Smart Emergency Response & Rescue Platform
+                    </small>
 
             </div>
 
@@ -33,10 +41,9 @@
 
                 <span class="mx-2">•</span>
 
-                <a href="{% url 'my-alerts-partial' %}">
+                <a href="#" data-partial-url="{% url 'my-alerts-partial' %}">
                     My Alerts
                 </a>
-
             </div>
 
             <!-- Copyright -->

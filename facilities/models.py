@@ -11,9 +11,12 @@ class Facility(models.Model):
         max_length=30,
         choices=[
             ("hospital", "Hospital"),
-            ("clinic", "Clinic"),
+            ("clinic", "Clinic"), 
             ("pharmacy", "Pharmacy"),
             ("ambulance", "Ambulance Station"),
+            ("police", "Police Station"),
+            ("fire", "Fire Service"),
+            ("rescue", "Rescue Service"),
         ],
         default="hospital",
     )

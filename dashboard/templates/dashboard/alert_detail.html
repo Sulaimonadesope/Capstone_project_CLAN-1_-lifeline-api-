@@ -2,14 +2,14 @@
 
 {% block title %}Emergency Alert Details{% endblock %}
 
-{% block content %}
+{% block dashboard_content %}
 
 {% include "components/back_button.html" %}
 
 <div class="container py-4">
 
     <!-- Header -->
-    <div class="card border-0 shadow-sm mb-4">
+    <div class="card border-2 shadow-sm mb-4">
         <div class="card-body d-flex justify-content-between align-items-center flex-wrap">
 
             <div>
@@ -25,27 +25,27 @@
             <div>
 
                 {% if alert.status == "pending" %}
-                    <span class="badge bg-warning text-dark fs-6 px-3 py-2">
+                    <span class="badge status-pending">
                         Pending
                     </span>
 
                 {% elif alert.status == "accepted" %}
-                    <span class="badge bg-primary fs-6 px-3 py-2">
+                    <span class="badge status-accepted">
                         Accepted
                     </span>
 
                 {% elif alert.status == "assigned" %}
-                    <span class="badge bg-info fs-6 px-3 py-2">
+                    <span class="badge status-assigned">
                         Agency Assigned
                     </span>
 
                 {% elif alert.status == "en_route" %}
-                    <span class="badge bg-secondary fs-6 px-3 py-2">
+                    <span class="badge status-enroute">
                         Rescue En Route
                     </span>
 
                 {% elif alert.status == "resolved" %}
-                    <span class="badge bg-success fs-6 px-3 py-2">
+                    <span class="badge status-resolved">
                         Resolved
                     </span>
 
@@ -59,7 +59,7 @@
     <!-- Information Cards -->
     <div class="row g-4">
 
-        <div class="col-lg-6">
+        <div class="col-lg-6 col-12">
 
             <div class="card h-100 shadow-sm border-0">
                 <div class="card-body">
@@ -81,16 +81,16 @@
                             <td>
 
                                 {% if alert.severity == "critical" %}
-                                    <span class="badge bg-danger">Critical</span>
+                                    <span class="badge severity-critical">Critical</span>
 
                                 {% elif alert.severity == "high" %}
-                                    <span class="badge bg-warning text-dark">High</span>
+                                    <span class="badge severity-high">High</span>
 
                                 {% elif alert.severity == "medium" %}
-                                    <span class="badge bg-info">Medium</span>
+                                    <span class="badge severity-medium">Medium</span>
 
                                 {% else %}
-                                    <span class="badge bg-secondary">Low</span>
+                                    <span class="badge severity-low">Low</span>
                                 {% endif %}
 
                             </td>
@@ -108,7 +108,7 @@
 
         </div>
 
-        <div class="col-lg-6">
+        <div class="col-lg-6 col-12">
 
             <div class="card h-100 shadow-sm border-0">
                 <div class="card-body">
@@ -279,12 +279,12 @@
         </div>
 
     </div>
-    <div id="dashboard-content">
+    <!-- <div id="dashboard-content"> 
 
     {% block dashboard_content %}
     {% endblock %}
 
-</div>
+</div> -->
 
     <!-- Footer -->
     <div class="text-center mt-4">

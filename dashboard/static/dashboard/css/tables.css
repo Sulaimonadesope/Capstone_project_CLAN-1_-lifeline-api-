@@ -1,0 +1,54 @@
+/* =========================================
+   TABLES
+========================================= */
+
+.table{
+    --bs-table-bg: transparent;
+    --bs-table-color: #E5E7EB;
+    --bs-table-border-color: rgba(255,255,255,.08);
+}
+
+.table > :not(caption) > * > *{
+    color:#E5E7EB !important;
+    background:transparent !important;
+}
+.table{
+    color:#E5E7EB;
+}
+
+.table td,
+.table th{
+    background:transparent;
+}
+
+.table tbody tr{
+
+    background:#111827 !important;
+    transition:.3s;
+
+}
+
+.table tbody tr:hover{
+
+    background:#1e293b !important;
+
+}
+
+.table td{
+
+    border-color:#1f2937;
+    vertical-align:middle;
+
+}
+
+.table-responsive{
+
+    background:var(--bg-secondary);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    border:1px solid #334155;
+
+}

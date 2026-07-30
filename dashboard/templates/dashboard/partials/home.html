@@ -1,13 +1,4 @@
-
-
-{% block title %}Citizen Dashboard | LifeLink{% endblock %}
-
-{% block dashboard_title %}Citizen Dashboard{% endblock %}
-
-
 <div class="container-fluid">
-
-    ```
     <div class="sos-hero mb-4">
 
         <div class="row align-items-center">
@@ -25,18 +16,20 @@
                 </p>
 
                 <div class="d-flex flex-wrap gap-3">
-                    <a href="{% url 'dashboard-sos' %}" class="btn btn-danger btn-lg">
+                    <a href="{% url 'dashboard-sos' %}" class="btn btn-danger w-100 w-md-auto btn-lg">
                         <i class="fa-solid fa-siren-on me-2"></i>
                         SEND SOS
                     </a>
 
-                    <a href="{% url 'my-alerts' %}" class="btn btn-outline-light btn-lg">
+                    <a href="#" data-partial-url="{% url 'my-alerts-partial' %}" class="btn btn-outline-light btn-lg">
+
                         <i class="fa-solid fa-clock-rotate-left me-2"></i>
                         View My Alerts
+
                     </a>
                 </div>
             </div>
-           
+
 
             <div class="col-lg-5 text-center">
                 <a href="{% url 'dashboard-sos' %}" class="sos-button text-decoration-none"
@@ -61,8 +54,10 @@
 
                 <h5 class="text-white mb-0">Recent Emergency Alerts</h5>
 
-                <a href="{% url 'my-alerts' %}" class="btn btn-sm btn-outline-light">
+                <a href="#" data-partial-url="{% url 'my-alerts-partial' %}" class="btn btn-sm btn-outline-light">
+
                     View All
+
                 </a>
             </div>
         </div>
@@ -93,37 +88,37 @@
                         <td>
                             {% if alert.status == 'pending' %}
 
-                            <span class="badge bg-warning text-dark">
+                            <span class="badge status-pending">
                                 Pending
                             </span>
 
                             {% elif alert.status == 'accepted' %}
 
-                            <span class="badge bg-primary">
+                            <span class="badge status-accepted">
                                 Accepted
                             </span>
 
                             {% elif alert.status == 'assigned' %}
 
-                            <span class="badge bg-info">
+                            <span class="badge status-assigned">
                                 Assigned
                             </span>
 
                             {% elif alert.status == 'en_route' %}
 
-                            <span class="badge bg-secondary">
+                            <span class="badge status-enroute">
                                 En Route
                             </span>
 
                             {% elif alert.status == 'resolved' %}
 
-                            <span class="badge bg-success">
+                            <span class="badge status-resolved">
                                 Resolved
                             </span>
 
                             {% elif alert.status == 'cancelled' %}
 
-                            <span class="badge bg-danger">
+                            <span class="badge status-cancelled">
                                 Cancelled
                             </span>
 
@@ -154,10 +149,3 @@
 
     </div>
 </div>
-</div>
-</div>
-</div>
-```
-
-</div>
-

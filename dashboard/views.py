@@ -323,54 +323,6 @@ def nearby_facilities(request):
             "facilities": facilities,
         },
     )
-# @login_required
-# @responder_required
-# def analytics_partials(request):
-#     context = {
-#         "total_alerts": Alert.objects.count(),
-#         "pending_alerts": Alert.objects.filter(status="pending").count(),
-#         "accepted_alerts": Alert.objects.filter(status="accepted").count(),
-#         "resolved_alerts": Alert.objects.filter(status="resolved").count(),
-#         "total_facilities": Facility.objects.count(),
-#         "total_users": User.objects.count(),
-#     }
-#     return render(request, "dashboard/dashboard.html", context)
-
-# @login_required
-# @responder_required
-# def alerts(request):
-#     alerts = Alert.objects.all().order_by("-id")
-
-#     return render(
-#         request,
-#         "dashboard/alerts.html",
-#         {"alerts": alerts},
-#     )
-
-# @login_required     
-# @responder_required
-# def facilities(request):
-#     facilities = Facility.objects.all()
-
-#     return render(
-#         request,
-#         "dashboard/facilities.html",
-#         {
-#             "facilities": facilities,
-#         },
-#     )
-# @login_required
-# @responder_required
-# def users(request):
-#     users = User.objects.all().order_by("-date_joined")
-
-#     return render(
-#         request,
-#         "dashboard/users.html",
-#         {
-#             "users": users,
-#         },
-#     )
 
 def landing(request):
     return render(
@@ -474,9 +426,4 @@ class SignUpView(CreateView):
     success_url = reverse_lazy("login")
 
 
-# def login_redirect(request):
 
-# #     if request.user.role == "citizen":
-# #         return redirect("home")
-
-# #     return redirect("dashboard")

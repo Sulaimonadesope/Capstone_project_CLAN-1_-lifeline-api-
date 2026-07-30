@@ -44,7 +44,7 @@
                         🚨 {{ alert.get_emergency_type_display }}
                     </h5>
 
-                    <p class="text-muted mb-2">
+                    <p class="location-text mb-2">
                         <i class="fa-solid fa-location-dot"></i>
                         {{ alert.location|default:"Location unavailable" }}
                     </p>
@@ -53,17 +53,17 @@
 
                 <span class="badge
                 {% if alert.status == 'pending' %}
-                    bg-warning text-dark
+                    status-pending
                 {% elif alert.status == 'accepted' %}
-                    bg-primary
+                    status-accepted
                 {% elif alert.status == 'assigned' %}
-                    bg-info
+                    status-assigned
                 {% elif alert.status == 'en_route' %}
-                    bg-secondary
+                    status-enroute
                 {% elif alert.status == 'resolved' %}
-                    bg-success
+                    status-resolved
                 {% else %}
-                    bg-danger
+                    status-default
                 {% endif %}">
                     {{ alert.get_status_display }}
                 </span>
@@ -80,9 +80,30 @@
 
                         <strong>Severity:</strong>
 
-                        <span class="badge bg-danger">
+                        {% if alert.severity == "critical" %}
+                        <span class="badge severity-critical">
                             {{ alert.get_severity_display }}
                         </span>
+
+                        {% elif alert.severity == "high" %}
+                        <span class="badge severity-high">
+                            {{ alert.get_severity_display }}
+                        </span>
+
+                        {% elif alert.severity == "medium" %}
+                        <span class="badge severity-medium">
+                            {{ alert.get_severity_display }}
+                        </span>
+
+                        {% else %}
+                        <span class="badge severity-low">
+                            {{ alert.get_severity_display }}
+                        </span>
+                        {% endif %}
+
+                        <!-- <span class="badge bg-danger">
+                            {{ alert.get_severity_display }}
+                        </span> -->
 
                     </p>
 
@@ -103,9 +124,17 @@
                         <strong>Responder:</strong>
 
                         {% if alert.accepted_by %}
-                        {{ alert.accepted_by.get_full_name|default:alert.accepted_by.username }}
+
+                        <span class="responder-name">
+                            {{ alert.accepted_by.get_full_name|default:alert.accepted_by.username }}
+                        </span>
+
                         {% else %}
-                        Waiting...
+
+                        <span class="text-muted">
+                            Waiting...
+                        </span>
+
                         {% endif %}
 
                     </p>
@@ -115,9 +144,21 @@
                         <strong>Agency:</strong>
 
                         {% if alert.assigned_agency %}
-                        {{ alert.assigned_agency.name }}
+
+                        <span class="agency-badge">
+
+                            {{ alert.assigned_agency.name }}
+
+                        </span>
+
                         {% else %}
-                        Not Assigned
+
+                        <span class="text-muted">
+
+                            Not Assigned
+
+                        </span>
+
                         {% endif %}
 
                     </p>
@@ -128,14 +169,13 @@
 
             <hr>
 
-            <p class="mb-3">
+            <p class="alert-describtion">
 
                 {{ alert.description }}
 
             </p>
 
-            <a href="{% url 'dashboard-alert-detail' alert.id %}" 
-               class="btn btn-outline-light btn-sm">
+            <a href="{% url 'dashboard-alert-detail' alert.id %}" class="btn alert-btn">
 
                 <i class="fa-solid fa-eye"></i>
 
@@ -150,79 +190,76 @@
 
     <nav class="mt-4">
 
-    <ul class="pagination justify-content-center">
+        <ul class="pagination justify-content-center">
 
-        {% if page_obj.has_previous %}
+            {% if page_obj.has_previous %}
 
-        <li class="page-item">
+            <li class="page-item">
 
-            <a class="page-link"
-               href="?page={{ page_obj.previous_page_number }}">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
 
-                Previous
+                    Previous
 
-            </a>
+                </a>
 
-        </li>
-
-        {% endif %}
-
-        {% for num in page_obj.paginator.page_range %}
-
-            {% if page_obj.number == num %}
-
-                <li class="page-item active">
-
-                    <span class="page-link">
-
-                        {{ num }}
-
-                    </span>
-
-                </li>
-
-            {% else %}
-
-                <li class="page-item">
-
-                    <a class="page-link"
-                       href="?page={{ num }}">
-
-                        {{ num }}
-
-                    </a>
-
-                </li>
+            </li>
 
             {% endif %}
 
-        {% endfor %}
+            {% for num in page_obj.paginator.page_range %}
 
-        {% if page_obj.has_next %}
+            {% if page_obj.number == num %}
 
-        <li class="page-item">
+            <li class="page-item active">
 
-            <a class="page-link"
-               href="?page={{ page_obj.next_page_number }}">
+                <span class="page-link">
 
-                Next
+                    {{ num }}
 
-            </a>
+                </span>
 
-        </li>
+            </li>
 
-        {% endif %}
+            {% else %}
 
-    </ul>
+            <li class="page-item">
 
-</nav>
+                <a class="page-link" href="?page={{ num }}">
+
+                    {{ num }}
+
+                </a>
+
+            </li>
+
+            {% endif %}
+
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+
+            <li class="page-item">
+
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+
+                    Next
+
+                </a>
+
+            </li>
+
+            {% endif %}
+
+        </ul>
+
+    </nav>
 
 
     {% else %}
 
     <div class="card border-0 shadow-sm text-center p-5">
 
-        <i class="fa-solid fa-circle-info fa-3x text-secondary mb-3"></i>
+        <i class="fa-solid fa-circle-info fa-3x text-danger mb-3"></i>
 
         <h4>No alerts yet</h4>
 

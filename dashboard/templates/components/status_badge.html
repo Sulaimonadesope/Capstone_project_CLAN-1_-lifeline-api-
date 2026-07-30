@@ -1,0 +1,31 @@
+{% if alert.status == "pending" %}
+
+<span class="badge status-pending">
+    Pending
+</span>
+
+{% elif alert.status == "accepted" %}
+
+<span class="badge status-accepted">
+    Accepted
+</span>
+
+{% elif alert.status == "assigned" %}
+
+<span class="badge status-assigned">
+    Assigned
+</span>
+
+{% elif alert.status == "resolved" %}
+
+<span class="badge status-resolved">
+    Resolved
+</span>
+
+{% else %}
+
+<span class="badge status-pending">
+    {{ alert.status }}
+</span>
+
+{% endif %}

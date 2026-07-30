@@ -1,0 +1,118 @@
+{% load static %}
+<aside class="sidebar">
+
+    <div id="sidebarOverlay"></div>
+
+    <!-- Brand -->
+    <div class="brand">
+
+        <div class="brand-logo">
+            <img src="{% static 'images/lifelink.png' %}" class="brand-logo-img">
+        </div>
+
+        <div>
+            <h4>LifeLink</h4>
+            <small>Emergency Command Center</small>
+        </div>
+    </div>
+
+    <!-- ================= RESPONDER SIDEBAR ================= -->
+    {% if request.path|slice:':11' == '/dashboard/' %}
+
+    <div class="nav-section">
+        <div class="nav-label">Operations</div>
+
+        <a href="#" class="nav-link active" data-partial-url="{% url 'analytics-partial' %}">
+            <i class="fa-solid fa-chart-line"></i>
+            Dashboard Analytics
+        </a>
+
+        <a href="#" class="nav-link" data-partial-url="{% url 'alerts-partial' %}">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Emergency Alerts
+        </a>
+
+        <a href="#" class="nav-link" data-partial-url="{% url 'facilities-partial' %}">
+            <i class="fa-solid fa-hospital"></i>
+            Facilities
+        </a>
+
+        <a href="#" class="nav-link" data-partial-url="{% url 'users-partial' %}">
+            <i class="fa-solid fa-users"></i>
+            Users
+        </a>
+    </div>
+
+    <div class="nav-section">
+        <div class="nav-label">Quick Access</div>
+
+        <a href="{% url 'home' %}" class="nav-link">
+            <i class="fa-solid fa-house"></i>
+            Citizen View
+        </a>
+
+        <a href="{% url 'dashboard-sos' %}" class="nav-link">
+            <i class="fa-solid fa-siren-on"></i>
+            Send SOS
+        </a>
+    </div>
+
+    <!-- ================= CITIZEN SIDEBAR ================= -->
+    {% else %}
+
+    <div class="nav-section">
+
+        <div class="nav-label">
+            Citizen
+        </div>
+
+        {% if request.user.role == "responder" %}
+        <a href="{% url 'dashboard' %}" class="nav-link">
+            <i class="fa-solid fa-shield-halved"></i>
+            Return to Command Center
+        </a>
+        {% endif %}
+
+        <a href="#" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+            data-partial-url="{% url 'home-partial' %}">
+            <i class="fa-solid fa-house"></i>
+            My Dashboard
+        </a>
+
+        <a href="#" class="nav-link" data-partial-url="{% url 'my-alerts-partial' %}">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            My Alerts
+        </a>
+
+        <a href="#" class="nav-link" data-partial-url="{% url 'nearby-facilities-partial' %}">
+            <i class="fa-solid fa-hospital"></i>
+            Nearby Facilities
+        </a>
+
+        <a href="{% url 'dashboard-sos' %}" class="nav-link">
+            <i class="fa-solid fa-siren-on"></i>
+            Send SOS
+        </a>
+
+        <a href="#" class="nav-link" data-partial-url="{% url 'citizen-profile-partial' %}">
+            <i class="fa-solid fa-user"></i>
+            My Profile
+        </a>
+
+    </div>
+
+    {% endif %}
+
+    <!-- ================= COMMON / LOGOUT ================= -->
+    <div class="nav-section mt-auto">
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="nav-link text-danger border-0 bg-transparent w-100 text-start">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+        </form>
+    </div>
+
+</aside>
+
