@@ -107,18 +107,6 @@ else:
         }
     }
 
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.sqlite3',
-#         'NAME': BASE_DIR / 'db.sqlite3',
-        
-    
-#     "default": dj_database_url.config(
-#         default=config("DATABASE_URL")
-#     )
-# }
-#     }
-
 
 
 # Password validation
@@ -162,6 +150,21 @@ SPECTACULAR_SETTINGS = {
         "displayOperationId": True,
     },
 }
+
+
+# ===========================
+# Security Settings (Production)
+# ===========================
+
+SESSION_COOKIE_SECURE = not DEBUG
+
+CSRF_COOKIE_SECURE = not DEBUG
+
+SESSION_COOKIE_SAMESITE = "Lax"
+
+CSRF_COOKIE_SAMESITE = "Lax"
+
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
