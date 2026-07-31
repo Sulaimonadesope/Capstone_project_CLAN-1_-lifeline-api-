@@ -62,37 +62,4 @@ urlpatterns = [
     views.edit_profile,
     name="edit-profile",
     ),
-    
-    path(
-    "logout/",
-    views.logout_view,
-    name="logout",
-    ),
 ]
-# urlpatterns = [
-#     # Public landing page
-#     path("", landing, name="landing"),
-
-#     # Citizen
-#     path("home/", home, name="home"),
-
-#     # Admin/Responder
-#     # path("dashboard/", views.dashboard, name='dashboard'),
-#     # path("alerts/", alerts, name="dashboard-alerts"),
-#     # path("facilities/", facilities, name="dashboard-facilities"),
-#     # path("users/", users, name="dashboard-users"),
-#     # AJAX partials    
-#     path('dashboard/analytics-partial/', views.analytics_partial, name='analytics-partial'),
-#     path('dashboard/alerts-partial/', views.alerts_partial, name='alerts-partial'),
-#     path('dashboard/facilities-partial/', views.facilities_partial, name='facilities-partial'),
-#     path('dashboard/users-partial/', views.users_partial, name='users-partial'),
-#     path("my-alerts/", my_alerts, name="my-alerts"),
-
-#     # Public SOS
-#     path("sos/", sos, name="dashboard-sos"),
-
-#     # Authentication
-#     path("login/", UserLoginView.as_view(), name="login"),
-#     path("signup/", SignUpView.as_view(), name="signup"),
-#     path("logout/", LogoutView.as_view(next_page="landing"), name="logout"),
-# ]

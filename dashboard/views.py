@@ -416,7 +416,21 @@ def sos(request):
 
 @method_decorator(never_cache, name="dispatch")
 class UserLoginView(LoginView):
+
     template_name = "auth/login.html"
+
+    redirect_authenticated_user = True
+
+    def dispatch(self, request, *args, **kwargs):
+
+        if request.user.is_authenticated:
+
+            if request.user.role == "citizen":
+                return redirect("home")
+
+            return redirect("dashboard")
+
+        return super().dispatch(request, *args, **kwargs)
 
     def get_success_url(self):
 
@@ -424,14 +438,6 @@ class UserLoginView(LoginView):
             return reverse_lazy("home")
 
         return reverse_lazy("dashboard")
-        
-@never_cache
-def logout_view(request):
-
-    logout(request)
-
-    return redirect("landing")
-
 
 class SignUpView(CreateView):
     form_class = CustomUserCreationForm
