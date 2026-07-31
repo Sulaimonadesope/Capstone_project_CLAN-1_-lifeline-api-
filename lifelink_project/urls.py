@@ -1,5 +1,5 @@
 """
-URL configuration for lifeline_project project.
+URL configuration for lifelink_project project.
 
 The `urlpatterns` list routes URLs to views. For more information please see:
     https://docs.djangoproject.com/en/6.0/topics/http/urls/

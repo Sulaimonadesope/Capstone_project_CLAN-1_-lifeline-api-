@@ -1,5 +1,5 @@
 def main():
-    print("Hello from lifeline-api!")
+    print("Hello from lifelink-api!")
 
 
 if __name__ == "__main__":

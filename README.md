@@ -139,7 +139,7 @@ lifelink_api/
 
 ```bash
 git clone https://github.com/Studio3launchpad/LifeLink_Backend
-git clone https://github.com/Sulaimonadesope/Capstone_project_CLAN-1_-lifeline-api-
+git clone https://github.com/Sulaimonadesope/Capstone_project_CLAN-1_-lifelink-api-
 
 cd LifeLink
 ```
