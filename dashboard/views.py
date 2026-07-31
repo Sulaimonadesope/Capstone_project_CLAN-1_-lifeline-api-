@@ -23,6 +23,8 @@ from agencies.models import Agency
 from django.shortcuts import get_object_or_404
 from django.core.paginator import Paginator
 from dispatch.services import DispatchService
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import never_cache
 
 
 @login_required
@@ -412,6 +414,7 @@ def sos(request):
     return render(request, 'dashboard/sos.html')
 
 
+@method_decorator(never_cache, name="dispatch")
 class UserLoginView(LoginView):
     template_name = "auth/login.html"
 
@@ -421,6 +424,13 @@ class UserLoginView(LoginView):
             return reverse_lazy("home")
 
         return reverse_lazy("dashboard")
+        
+@never_cache
+def logout_view(request):
+
+    logout(request)
+
+    return redirect("landing")
 
 
 class SignUpView(CreateView):

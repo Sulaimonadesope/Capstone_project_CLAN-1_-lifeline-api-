@@ -62,6 +62,12 @@ urlpatterns = [
     views.edit_profile,
     name="edit-profile",
     ),
+    
+    path(
+    "logout/",
+    views.logout_view,
+    name="logout",
+    ),
 ]
 # urlpatterns = [
 #     # Public landing page
