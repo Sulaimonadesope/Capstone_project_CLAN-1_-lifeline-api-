@@ -1,0 +1,73 @@
+/* =========================================
+   LifeLink Emergency Command Center
+   ========================================= */
+
+:root {
+ 
+    --bs-card-bg:#111827;
+    --bs-card-color:#E5E7EB;
+
+    --bg: #0B1220;
+    --bg-secondary: #111827;
+    --surface: rgba(255,255,255,0.08);
+    --surface-hover: rgba(255,255,255,0.12);
+
+    --primary: #DC2626;
+    --primary-dark: #B91C1C;
+
+    --success: #16A34A;
+    /* --warning: #F59E0B; */
+    --info: #2563EB;
+
+    --text: #E5E7EB;
+    --text-muted: #9CA3AF;
+
+    --border: rgba(255,255,255,0.08);
+    --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    --radius: 20px;
+}
+
+/* Reset */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0B1220 0%, #111827 100%);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* Typography */
+
+h1,h2,h3,h4,h5,h6 {
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    margin: 0;
+}
+
+/* Links */
+a {
+    color: #F87171;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #FCA5A5;
+}
+
+.bg-warning{
+    color:#000 !important;
+}
+
+.bg-warning.badge{
+    color:#000 !important;
+}

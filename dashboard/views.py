@@ -22,6 +22,7 @@ from django.views.decorators.http import require_POST
 from agencies.models import Agency
 from django.shortcuts import get_object_or_404
 from django.core.paginator import Paginator
+from dispatch.services import DispatchService
 
 
 @login_required
@@ -398,7 +399,9 @@ def sos(request):
             latitude=request.POST.get('latitude') or None,
             longitude=request.POST.get('longitude') or None,
         )
-
+        
+        DispatchService.dispatch(Alert)
+        
         messages.success(
             request,
             'Your emergency alert has been sent successfully.'

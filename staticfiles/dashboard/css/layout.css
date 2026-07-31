@@ -1,0 +1,193 @@
+/* Main Content */
+
+.main-content {
+    flex: 1;
+    padding: 1.5rem 2rem;
+    min-width: 0;
+}
+
+/* Dashboard Layout */
+
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* ==========================================
+   Landing Brand Logo
+========================================== */
+
+.brand-logo-img{
+    width:46px;
+    height:46px;
+    object-fit:contain;
+}
+/* Navbar */
+.navbar .brand-logo-img{
+    width: 46px;
+}
+
+/* Sidebar */
+.sidebar .brand-logo-img{
+    width:140px;
+}
+
+/* Footer */
+.ll-footer .brand-logo-img{
+    width:42px;
+    height:42px;
+}
+
+@media (max-width:768px){
+
+    .brand-logo-img{
+        width:46px;
+        height:46px;
+    }
+
+}
+
+/* ==========================================================
+   NOTIFICATIONS
+========================================================== */
+
+.notification-btn{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:46px;
+
+    height:46px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.08);
+
+    transition:.25s ease;
+
+}
+
+.notification-btn:hover{
+
+    background:rgba(220,38,38,.18);
+
+    transform:translateY(-2px);
+
+}
+
+.notification-badge{
+
+    position:absolute;
+
+    top:-4px;
+
+    right:-4px;
+
+    width:20px;
+
+    height:20px;
+
+    border-radius:50%;
+
+    background:#EF4444;
+
+    color:#fff;
+
+    font-size:.7rem;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-weight:700;
+
+    border:2px solid #0B1220;
+
+}
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+
+.ll-footer{
+
+    margin-top:3rem;
+
+    padding:1.25rem 2rem;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+    background:#0B1220;
+
+    color:#9CA3AF;
+
+}
+
+.ll-footer h5{
+
+    color:#fff;
+
+    font-weight:700;
+
+}
+
+.ll-footer a{
+
+    color:#CBD5E1;
+
+    text-decoration:none;
+
+    margin:0 .35rem;
+
+    transition:.2s;
+
+}
+
+.ll-footer a:hover{
+
+    color:#EF4444;
+
+}
+
+.ll-footer small{
+
+    color:#94A3B8;
+
+}
+
+
+
+.dashboard-footer{
+
+    text-align:center;
+
+}
+
+.dashboard-footer .d-flex{
+
+    flex-direction:column;
+
+    gap:.75rem;
+
+}
+
+.topbar-title h2{
+
+        font-size:1.4rem;
+
+    }
+
+.topbar-title p{
+
+        font-size:.9rem;
+
+    }

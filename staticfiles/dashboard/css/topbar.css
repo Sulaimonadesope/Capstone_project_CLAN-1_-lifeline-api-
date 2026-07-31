@@ -1,0 +1,19 @@
+
+/* Topbar */
+
+.topbar {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar-title p {
+    color: var(--text-muted);
+    margin-top: .25rem;
+}

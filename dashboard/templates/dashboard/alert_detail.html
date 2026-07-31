@@ -18,7 +18,7 @@
                 </h2>
 
                 <p class="text-muted mb-0">
-                    Alert ID #{{ alert.id }}
+                    Alert ID {{ alert.id }}
                 </p>
             </div>
 
@@ -279,17 +279,11 @@
         </div>
 
     </div>
-    <!-- <div id="dashboard-content"> 
-
-    {% block dashboard_content %}
-    {% endblock %}
-
-</div> -->
 
     <!-- Footer -->
     <div class="text-center mt-4">
 
-        <a href="{% url 'my-alerts' %}" class="btn btn-outline-light">
+        <a href="#" data-partial-url="{% url 'my-alerts-partial' %}" class="btn btn-outline-light btn-lg">
 
             <i class="fa-solid fa-arrow-left"></i>
 

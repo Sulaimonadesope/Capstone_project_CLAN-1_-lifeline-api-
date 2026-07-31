@@ -1,0 +1,14 @@
+.btn {
+    border-radius: 14px;
+    font-weight: 600;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #DC2626, #EF4444);
+    border: none;
+}
+
+.btn-outline-light {
+    border-color: rgba(255,255,255,.2);
+    color: white;
+}
