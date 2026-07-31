@@ -37,9 +37,18 @@ async function loadPartial(url) {
             }
         });
 
+        if (!response.ok) {
+            throw new Error("Request failed");
+        }
+
         const data = await response.json();
 
         content.innerHTML = data.html;
+
+        // NEW
+        if (addToHistory) {
+            history.pushState({ url }, "", url);
+        }
 
         if (window.innerWidth < 992) {
 
@@ -123,8 +132,8 @@ async function postAction(url, button) {
 
     }
 
-    
-catch (error) {
+
+    catch (error) {
 
         console.error(error);
 
@@ -333,5 +342,13 @@ document.addEventListener("DOMContentLoaded", () => {
         overlay.classList.remove("show");
 
     });
+
+});
+
+window.addEventListener("popstate", (event) => {
+
+    if (event.state?.url) {
+        loadPartial(event.state.url, false);
+    }
 
 });
